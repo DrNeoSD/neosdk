@@ -38,6 +38,36 @@ header button{padding:8px 14px}
 #pad{display:grid;grid-template-columns:repeat(9,1fr);gap:4px}
 #pad button{font-size:26px;padding:10px 0}#pad button.full{opacity:.25}
 #msg{min-height:22px;text-align:center;color:var(--dim);font-size:15px;margin-top:6px}
+/* iPad and other large screens */
+@media (min-width:700px) and (min-height:700px){
+ body{padding-left:20px;padding-right:20px}
+ button{font-size:22px;border-radius:14px}
+ h1{font-size:48px}
+ #home{max-width:800px;margin:0 auto}
+ #list{grid-template-columns:repeat(10,1fr)}#list button{min-height:66px;font-size:20px}
+ #msg{font-size:20px;min-height:30px}
+ header{font-size:24px}header button{padding:12px 20px}
+ .c{font-size:calc(var(--s)/16)}.n{font-size:calc(var(--s)/38)}
+}
+@media (min-width:700px) and (min-height:700px) and (orientation:portrait){
+ :root{--s:min(100vw - 40px,100vh - 420px,100dvh - 420px)}
+ main{max-width:none}
+ #game{width:var(--s);margin:0 auto}
+ #grid{width:100%}
+ .row>button{padding:22px 4px}
+ #pad{gap:8px}#pad button{font-size:44px;padding:22px 0}
+}
+@media (min-width:900px) and (min-height:700px) and (orientation:landscape){
+ :root{--s:min(100vh - 130px,100dvh - 130px,100vw - 420px)}
+ main{max-width:none}
+ #game:not([hidden]){display:grid;grid-template-columns:var(--s) minmax(320px,420px);column-gap:32px;justify-content:center;align-items:center}
+ #game header{grid-column:1/-1;width:100%}
+ #grid{width:var(--s)}
+ .row{gap:12px;margin:14px 0}
+ #controls>.row:first-of-type{display:grid;grid-template-columns:1fr 1fr}
+ .row>button{padding:22px 4px}
+ #pad{grid-template-columns:repeat(3,1fr);gap:12px}#pad button{font-size:40px;padding:2.2vh 0}
+}
 </style>
 </head>
 <body>
@@ -51,12 +81,14 @@ header button{padding:8px 14px}
 <section id="game" hidden>
  <header><button id="back">‹ Puzzles</button><b id="title"></b><span id="time"></span></header>
  <div id="grid"></div>
+ <div id="controls">
  <p id="msg" aria-live="polite"></p>
  <div class="row">
   <button id="undo">Undo</button><button id="erase">Erase</button><button id="notes">Notes</button><button id="hint">Hint</button>
  </div>
  <div id="pad"></div>
  <div class="row"><button id="restart">Restart</button><button id="next" hidden>Next puzzle ›</button></div>
+ </div>
 </section>
 </main>
 <script src="levels.js"></script>
